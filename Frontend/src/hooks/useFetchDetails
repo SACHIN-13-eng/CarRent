@@ -1,0 +1,23 @@
+import { useState, useEffect } from "react";
+
+export default function useFetchDetails() {
+  const [details, setDetails] = useState(null);
+
+  const fetchDetails = async () => {
+    try {
+      const response = await fetch("http://127.0.0.1:8000/api/Details/");
+      if (!response.ok) throw new Error("Network response was not ok");
+
+      const jsonData = await response.json();
+      setDetails(jsonData); 
+    } catch (err) {
+      console.error("Error fetching details:", err);
+    }
+  };
+
+  useEffect(() => {
+    fetchDetails();
+  }, []);
+
+  return { details, refetch: fetchDetails };
+}

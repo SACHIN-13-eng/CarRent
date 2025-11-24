@@ -1,0 +1,18 @@
+@import "tailwindcss";
+.swiper-pagination {
+  bottom: 0px !important; /* Move closer or farther */
+  color: rgb(255, 0, 0) !important; /* Change color */
+}
+
+
+
+/* Hide the built-in placeholder text inside date inputs */
+input[type="date"]:not(:focus):invalid::-webkit-datetime-edit {
+  color: transparent;
+}
+input[type="date"]:not(:focus):invalid::-moz-datetime-edit {
+  color: transparent;
+}
+input[type="date"]:not(:focus):invalid {
+  color: transparent;
+}
